@@ -152,11 +152,32 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
 .lg svg{width:22px;height:15px;border-radius:2px;display:block}
 #toast{position:absolute;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:80;max-width:90%;text-align:center}
 #toast.on{opacity:1}
+
+.gbtn{background:var(--panel);border:0;border-radius:999px;padding:6px 12px;color:var(--fg);font:600 14px Inter,sans-serif;cursor:pointer}
+.gbtn b{color:var(--brass)}
+.cel{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,12,20,.82);animation:celIn .35s ease both;cursor:pointer}
+.cel .burst{position:absolute;width:140vmax;height:140vmax;left:50%;top:50%;margin:-70vmax 0 0 -70vmax;background:repeating-conic-gradient(from 0deg,rgba(214,170,70,.20) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:celSpin 6s linear infinite}
+.cel .glyph{font-size:64px;color:var(--brass);animation:celPop .7s cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 0 28px rgba(214,170,70,.8)}
+.cel h1{font:700 34px 'Space Grotesk',Inter,sans-serif;color:var(--brass);margin:6px 0 2px;animation:celUp .6s .25s ease both}
+.cel .cs{font-size:34px;letter-spacing:8px;color:var(--brass);animation:celUp .6s .45s ease both}
+.cel .ct{font-size:15px;color:var(--fg);opacity:.85;margin-top:8px;text-align:center;padding:0 24px;animation:celUp .6s .6s ease both}
+@keyframes celIn{from{opacity:0}to{opacity:1}}
+@keyframes celPop{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes celUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes celSpin{to{transform:rotate(360deg)}}
+.ov .lead{font:700 18px/1.45 'Space Grotesk',Inter,sans-serif;color:var(--brass);max-width:560px;margin:14px 0 6px;text-align:left;text-wrap:balance;animation:celUp .6s ease both}
+.ov .body{font-size:16px;line-height:1.7;max-width:560px;margin:0 0 10px;text-align:left;color:var(--fg);animation:celUp .6s .15s ease both}
+.ov .newt{max-width:560px;width:100%;box-sizing:border-box;border:1px solid var(--brass);border-radius:14px;padding:12px 14px;margin:8px 0;background:rgba(214,170,70,.10);animation:celPop .6s both}
+.ov .newt b{color:var(--brass);display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ov .newt strong{font:700 17px 'Space Grotesk',Inter,sans-serif;display:block;margin:2px 0}
+.ov .gl{max-width:560px;width:100%;box-sizing:border-box;border-radius:12px;padding:10px 14px;margin:5px 0;background:var(--panel)}
+.ov .gl strong{color:var(--brass);display:block}
+.ov .gl.lock{opacity:.5}
 </style>
 </head><body>
 <div id="app">
   <section id="home" class="view tab"><div class="wrap">
-    <div class="topbar"><span class="rank" id="hRank"></span><span class="coin"><i></i><span id="hCoin">0</span></span></div>
+    <div class="topbar"><span class="rank" id="hRank"></span><button class="gbtn" id="hGl">📖 <b id="hGn">0</b></button><span class="coin"><i></i><span id="hCoin">0</span></span></div>
     <h1>Solve et Coagula</h1>
     <p class="tag">Simyanın gizli dilini parça parça çöz</p>
     <button class="big" id="bPlay">Seviye 1</button>
@@ -275,7 +296,7 @@ var MUSIC_URL=""; /* istersen buraya kendi mp3 dosyanın yolunu yaz (ör. "muzik
 function price(){return 40*(((G&&G.d)||0)+1)}
 var $=function(id){return document.getElementById(id)};
 var LANG="tr";
-var EN={"Simyanın gizli dilini parça parça çöz":"Decode alchemy's hidden language, piece by piece","Zorluk:":"Difficulty:","Koleksiyon":"Collection","Galeri":"Gallery","Görseller kamu malı eserlerdir. Her görselin kaynağı bilgi ekranında yazılıdır.":"Images are public-domain works. Each image's source is listed on its info screen.","İstatistik":"Statistics","Son oyunlar":"Recent games","Rozetler":"Badges","Ayarlar":"Settings","Sesler":"Sounds","Müzik":"Music","Titreşim":"Vibration","Tam ekran":"Fullscreen","Giriş hikâyesini izle":"Watch the intro story","İlerlemeyi sıfırla":"Reset progress","Kaynaklar ve notlar":"Sources and notes","Ana ekran":"Home","Profil":"Profile","Seviye":"Level","hamle":"moves","Kolay":"Easy","Orta":"Medium","Zor":"Hard","Usta":"Master","Çırak":"Apprentice","Kalfa":"Fellowcraft","Çözülen levha":"Plates solved","Toplam puan":"Total points","Toplam hamle":"Total moves","Ortalama hamle":"Average moves","Üç yıldız":"Three stars","Yardımsız levha":"Plates without help","Keşfedilen simge":"Symbols discovered","Oynama süresi":"Play time","Henüz çözülmüş levha yok.":"No plates solved yet.","İlk levha":"First plate","Beş levha":"Five plates","Yirmi beş levha":"Twenty-five plates","Yardımsız üç levha":"Three plates unaided","Kaşif: 10 simge":"Explorer: 10 symbols","Koleksiyoncu":"Collector","500 puan":"500 points","Kilitli levha":"Locked plate","Yapbozu çözünce açılır":"Opens when you solve the puzzle","simge":"symbols","levha açıldı":"plates unlocked","Başla":"Start","Devam":"Continue","Devam Et":"Continue","Geç":"Skip","Kapat":"Close","Kaynak: ":"Source: ","Noktalara dokun ve simgeleri keşfet":"Tap the dots and discover the symbols","Bu levha için henüz simge notu yok.":"No symbol notes for this plate yet.","puan harcandı":"points spent","Yeterli puan yok":"Not enough points","İlerleme sıfırlandı":"Progress reset","Emin misin? Tekrar bas":"Are you sure? Tap again","Bu görünümde tam ekran açılamadı":"Fullscreen unavailable in this view","Tarayıcın tam ekranı desteklemiyor":"Your browser doesn't support fullscreen","Tam ekran açılamadı":"Could not open fullscreen","En yüksek derece":"Highest rank","Adın":"Your name","sa":"h","dk":"min","sn":"s",
+var EN={"Tamamlandı!":"Solved!","Simya Sözlüğü":"Alchemy Glossary","YENİ TERİM":"NEW TERM","Tüm noktaları bulursan sözlüğe yeni bir terim eklenir":"Find every symbol to add a new term to your glossary","Kapat":"Close","Simyanın gizli dilini parça parça çöz":"Decode alchemy's hidden language, piece by piece","Zorluk:":"Difficulty:","Koleksiyon":"Collection","Galeri":"Gallery","Görseller kamu malı eserlerdir. Her görselin kaynağı bilgi ekranında yazılıdır.":"Images are public-domain works. Each image's source is listed on its info screen.","İstatistik":"Statistics","Son oyunlar":"Recent games","Rozetler":"Badges","Ayarlar":"Settings","Sesler":"Sounds","Müzik":"Music","Titreşim":"Vibration","Tam ekran":"Fullscreen","Giriş hikâyesini izle":"Watch the intro story","İlerlemeyi sıfırla":"Reset progress","Kaynaklar ve notlar":"Sources and notes","Ana ekran":"Home","Profil":"Profile","Seviye":"Level","hamle":"moves","Kolay":"Easy","Orta":"Medium","Zor":"Hard","Usta":"Master","Çırak":"Apprentice","Kalfa":"Fellowcraft","Çözülen levha":"Plates solved","Toplam puan":"Total points","Toplam hamle":"Total moves","Ortalama hamle":"Average moves","Üç yıldız":"Three stars","Yardımsız levha":"Plates without help","Keşfedilen simge":"Symbols discovered","Oynama süresi":"Play time","Henüz çözülmüş levha yok.":"No plates solved yet.","İlk levha":"First plate","Beş levha":"Five plates","Yirmi beş levha":"Twenty-five plates","Yardımsız üç levha":"Three plates unaided","Kaşif: 10 simge":"Explorer: 10 symbols","Koleksiyoncu":"Collector","500 puan":"500 points","Kilitli levha":"Locked plate","Yapbozu çözünce açılır":"Opens when you solve the puzzle","simge":"symbols","levha açıldı":"plates unlocked","Başla":"Start","Devam":"Continue","Devam Et":"Continue","Geç":"Skip","Kapat":"Close","Kaynak: ":"Source: ","Noktalara dokun ve simgeleri keşfet":"Tap the dots and discover the symbols","Bu levha için henüz simge notu yok.":"No symbol notes for this plate yet.","puan harcandı":"points spent","Yeterli puan yok":"Not enough points","İlerleme sıfırlandı":"Progress reset","Emin misin? Tekrar bas":"Are you sure? Tap again","Bu görünümde tam ekran açılamadı":"Fullscreen unavailable in this view","Tarayıcın tam ekranı desteklemiyor":"Your browser doesn't support fullscreen","Tam ekran açılamadı":"Could not open fullscreen","En yüksek derece":"Highest rank","Adın":"Your name","sa":"h","dk":"min","sn":"s",
 "nt1":"Quotes are short excerpts from public-domain sources; translations are free renderings. Symbol notes are brief interpretations, not established fact.","nt2":"Images are public-domain works taken from Wikimedia Commons and museum or library collections; the source is listed for each image. Translations of the Latin mottoes are free renderings.","nt3":"The music is generated in-game: an original, slow, chorale-like piece."};
 var TRN={"nt1":"Özdeyişler kamu malı kaynaklardan kısa alıntılardır, Türkçe karşılıkları serbest çeviridir. Simge açıklamaları kısa yorumlardır, kesin bilgi sayılmamalıdır.","nt2":"Görseller kamu malı eserlerdir; Wikimedia Commons ile müze ve kütüphane koleksiyonlarından alınmıştır, kaynak her görselin altında yazılıdır. Latince mottoların Türkçesi serbest çeviridir.","nt3":"Müzik oyun içinde üretilir. Yavaş, koral havasında özgün bir parçadır."};
 function X(s){return LANG==="en"&&EN[s]!=null?EN[s]:s}
@@ -300,11 +321,11 @@ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cl
 
 /* ---------- ilerleme ---------- */
 function fresh(){return {level:1,done:{},found:{},coins:0,earned:0,name:"",set:{sfx:true,music:true,vib:true},st:{solved:0,moves:0,hints:0,eyes:0,time:0,stars3:0,clean:0,hist:[]}}}
-var S=fresh();
+var S=fresh();S.gl={};
 try{
   var sv=JSON.parse(localStorage.getItem("ay2")||"null");
   if(sv){
-    S.level=sv.level||1;S.done=sv.done||{};S.found=sv.found||{};S.coins=sv.coins||0;S.earned=sv.earned||0;S.name=sv.name||"";
+    S.level=sv.level||1;S.done=sv.done||{};S.found=sv.found||{};S.coins=sv.coins||0;S.earned=sv.earned||0;S.name=sv.name||"";S.gl=sv.gl||{};
     if(sv.set)S.set={sfx:sv.set.sfx!==false,music:sv.set.music!==false,vib:sv.set.vib!==false,lang:sv.set.lang};
     if(sv.st){for(var k in S.st)if(sv.st[k]!=null)S.st[k]=sv.st[k]}
   }
@@ -475,7 +496,7 @@ Array.prototype.forEach.call($("nav").querySelectorAll("button"),function(b){b.a
 /* ---------- ana ekran ---------- */
 function renderHome(){
   var pz=puzzleFor(S.level),r=rankOf(S.level);
-  $("hRank").textContent=X(r.n)+(S.name?" · "+S.name:"");$("hCoin").textContent=S.coins;
+  $("hRank").textContent=X(r.n)+(S.name?" · "+S.name:"");$("hCoin").textContent=S.coins;$("hGn").textContent=Object.keys(S.gl).length+"/"+IMGS.length;
   $("bPlay").textContent=X("Seviye")+" "+S.level;
   var c=$("hDiff");c.textContent=X(TIERS[pz.d].n);c.className="chip d"+pz.d;
   var box=$("coll");box.textContent="";var cnt=0;
@@ -737,7 +758,7 @@ function win(){
   st.hist.push({t:G.img.id,m:mv,s:stars,p:pts});if(st.hist.length>10)st.hist.shift();
   save();
   var res={stars:stars,pts:pts,moves:mv};
-  var fxd=playFx(G.img);setTimeout(function(){showInfo(G.img,res)},fxd||900);
+  var fxd=playFx(G.img);var gimg=G.img;setTimeout(function(){celebrate(gimg,res,function(){showInfo(gimg,res)})},fxd||900);
 }
 $("bBack").addEventListener("click",function(){
   if(G.started&&!G.won){var s=Math.round((Date.now()-G.t0)/1000);S.st.time+=Math.min(s,3600);save()}
@@ -802,8 +823,51 @@ function openZoom(img,seen,onSeen){
   zs.appendChild(mkPhoto(img,Math.round(w),Math.round(w*FH(img)/FW(img)),seen,onSeen));z.appendChild(zs);
   zs.scrollLeft=(w-window.innerWidth)/2;
 }
+var GL={
+e_ss4:["Dört Element","Toprak, su, hava ve ateş: antik düşünceye göre her maddenin yapıldığı dört temel öğe. Simya bu öğelerin oranını değiştirmeyi hedefler.","The Four Elements","Earth, water, air and fire: in ancient thought the four basic constituents of all matter. Alchemy aims to change their proportions."],
+e_ss18:["Putrefactio (Çürüme)","Maddenin çürümeye bırakılması. Eski biçim dağılır ki yenisi doğabilsin.","Putrefactio","Letting matter rot. The old form dissolves so a new one can arise."],
+e_ss19:["Androjen (Rebis)","Erkek ve dişi ilkenin tek gövdede birleşmesi. Karşıtların birliğini anlatır.","The Androgyne (Rebis)","Male and female principles joined in one body, the union of opposites."],
+e_ss7:["Sülfür ve Cıva","Simyada iki karşıt ilke: ateşli, aktif sülfür ve akışkan, uçucu cıva. İşin özü ikisini dengelemektir.","Sulphur and Mercury","Two opposed principles in alchemy: fiery, active sulphur and fluid, volatile mercury. The work is about balancing them."],
+e_ss16:["Solve et Coagula","\"Çöz ve birleştir.\" Önce maddeyi parçala, sonra yeniden kur. Oyunun adı da buradan gelir.","Solve et Coagula","\"Dissolve and join.\" Break matter down, then build it anew. The game takes its name from this."],
+e_ss10:["Via Universalis","\"Evrensel yol.\" Tek bir maddeye değil, her şeye uygulanabilen genel yöntem fikri.","Via Universalis","\"The universal way\": a general method meant to apply to everything, not to one substance."],
+e_ss21:["Balneum Mariae (Su Banyosu)","Kabı sıcak suyun içine koyarak yumuşak ısıtma yöntemi. Bugünkü benmari, adını buradan alır.","Balneum Mariae","Gentle heating by setting the vessel in hot water. The modern bain-marie takes its name from it."],
+e_mons:["Opus Magnum (Büyük Eser)","Simyada ruhsal ve maddesel dönüşümün tamamını anlatan \"büyük iş\".","Opus Magnum","The \"great work\": alchemy\'s name for the whole spiritual and material transformation."],
+e_ss15:["Arbor Philosophica","\"Felsefe ağacı.\" Madenlerin dal dal büyüyüp olgunlaştığı fikrini anlatan simge.","Arbor Philosophica","The \"philosophical tree\": an image of metals growing and ripening branch by branch."],
+e_ss2:["Ars (Sanat)","Simyacılar kendi işlerine kısaca \"Sanat\" derdi. Resimdeki \"Sanatın silahları\" bu araçlara işaret eder.","Ars (the Art)","Alchemists simply called their craft \"the Art\"."],
+e_ss13:["Lapis Philosophorum","Felsefe taşı: madenleri altına çevirdiği ve ömür uzattığı söylenen efsanevi madde.","The Philosopher\'s Stone","The legendary substance said to turn metals to gold and prolong life."],
+e_ss28:["Cauda Pavonis (Tavus Kuyruğu)","İş sırasında kapta bir anda birçok rengin belirdiği aşama. Tavus kuşu bunun simgesidir.","Cauda Pavonis (Peacock\'s Tail)","The stage when many colours suddenly show in the vessel, symbolised by the peacock."],
+e_ss27:["Beyaz Kraliçe","Arınmış, gümüş ve Ay ile ilişkilendirilen dişil ilke.","The White Queen","The purified feminine principle, linked with silver and the Moon."],
+e_ss26:["Tria Prima","Üç ilke: tuz (beden), sülfür (ruh) ve cıva (can). Simyacı Paracelsus bu üçlüyü öne çıkardı.","Tria Prima","Three principles: salt (body), sulphur (soul) and mercury (spirit), promoted by Paracelsus."],
+e_ss25:["Uçucu ve Sabit","Ateşte uçup giden ve yerinde kalan maddeler. Simya, uçucuyu sabitlemeyi hedefler.","Volatile and Fixed","What flies off in fire and what stays. Alchemy aims to fix the volatile."],
+e_ss24:["Conjunctio (Birleşme)","Beyaz ve kızıl, karşıt ilkelerin birleştiği an.","Conjunctio","The moment white and red, opposed principles, are joined."],
+e_ss23:["Sublimatio (Yükselme)","Katı maddenin ısıyla buhara dönüp yükselmesi, ruhsal anlamda arınma.","Sublimatio","Solid matter turned by heat into rising vapour, and in spirit, purification."],
+e_ss29:["Kızıl Kral","Olgunlaşmış kızıl ilke: altın, Güneş ve işin tamamlanması.","The Red King","The ripened red principle: gold, the Sun and the completion of the work."],
+e_ss30:["Nigredo (Karartma)","İşin ilk, kara aşaması. Madde çözülür, kararır; her şey bu karanlıktan doğar.","Nigredo","The first, black stage of the work: matter dissolves and darkens, and all else is born from it."],
+e_ss31:["Filius Philosophorum","\"Felsefenin çocuğu.\" Yeni doğmuş, saf ürün olarak yorumlanır.","Filius Philosophorum","\"The philosophers\' child\": read as the newborn, pure product of the work."],
+e_ss32:["Albedo (Aklaşma)","Karardıktan sonra yıkanıp beyazlaşma aşaması. Arınmanın simgesi.","Albedo","The whitening stage after blackening, washed clean: a sign of purification."],
+e_ss33:["Rubedo (Kızıllaşma)","Büyük işin son aşaması: kırmızı, olgunluk ve tamamlanma.","Rubedo","The last stage of the great work: red, ripeness and completion."]};
+function gloss(id){var g=GL[id];if(!g)return null;return LANG==="en"?{t:g[2],d:g[3]}:{t:g[0],d:g[1]}}
+function celebrate(img,res,done){
+  var c=el("div","cel");c.appendChild(el("div","burst"));c.appendChild(el("div","glyph","✦"));
+  c.appendChild(el("h1","",X("Tamamlandı!")));c.appendChild(el("div","cs","★".repeat(res.stars)+"☆".repeat(3-res.stars)));
+  c.appendChild(el("div","ct",C(img.title)));
+  $("app").appendChild(c);var fin=false;
+  function end(){if(fin)return;fin=true;c.style.transition="opacity .3s";c.style.opacity=0;setTimeout(function(){c.remove();done()},300)}
+  c.addEventListener("click",end);setTimeout(end,2300);
+}
+function showGloss(){
+  var ov=$("info");ov.textContent="";ov.hidden=false;ov.scrollTop=0;
+  ov.appendChild(el("h2","",X("Simya Sözlüğü")+" "+Object.keys(S.gl).length+"/"+IMGS.length));
+  IMGS.forEach(function(im){var g=gloss(im.id);if(!g)return;
+    var b=el("div","gl"+(S.gl[im.id]?"":" lock"));
+    if(S.gl[im.id]){b.appendChild(el("strong","",g.t));b.appendChild(el("span","",g.d))}
+    else{b.appendChild(el("strong","","? — "+C(im.title)));b.appendChild(el("span","",X("Tüm noktaları bulursan sözlüğe yeni bir terim eklenir")))}
+    ov.appendChild(b)});
+  var bt=el("div","btns"),cl=el("button","pill main",X("Kapat"));cl.addEventListener("click",function(){ov.hidden=true;renderHome()});bt.appendChild(cl);ov.appendChild(bt);
+}
+$("hGl").addEventListener("click",showGloss);
 function showInfo(img,res){
-  var ov=$("info");ov.textContent="";ov.hidden=false;
+  var ov=$("info");ov.textContent="";ov.hidden=false;ov.scrollTop=0;
   ov.appendChild(el("h2","",C(img.title)));
   if(res){
     var r=el("div","res"),sd=el("div","stars","★".repeat(res.stars)+"☆".repeat(3-res.stars));
@@ -813,13 +877,19 @@ function showInfo(img,res){
   if(img.mot)ov.appendChild(el("p","src",img.mot+" — "+C(img.mt)));
   var seen=S.found[img.id]||(S.found[img.id]=[]),hs=img.hs||[];
   var card=el("div","hc dim");
-  function upd(){card.className="hc dim";card.textContent=hs.length?(X("Noktalara dokun ve simgeleri keşfet")+" ("+seen.length+" / "+hs.length+")"):X("Bu levha için henüz simge notu yok.")}
+  var glBox=el("div","");
+  function upd(){card.className="hc dim";card.textContent=hs.length?(X("Noktalara dokun ve simgeleri keşfet")+" ("+seen.length+" / "+hs.length+")"):X("Bu levha için henüz simge notu yok.");
+    if(hs.length&&seen.length>=hs.length&&!S.gl[img.id]&&GL[img.id]){S.gl[img.id]=1;S.coins+=25;S.earned+=25;save();var g=gloss(img.id);
+      glBox.textContent="";var nt=el("div","newt");nt.appendChild(el("b","",X("YENİ TERİM")+" · +25"));nt.appendChild(el("strong","",g.t));nt.appendChild(el("span","",g.d));glBox.appendChild(nt);
+      try{sfxWin()}catch(e){}}}
   var maxW=Math.min(window.innerWidth-36,720),maxH=window.innerHeight*(res?0.5:0.58),sc=Math.min(maxW/FW(img),maxH/FH(img));
   var pw=mkPhoto(img,Math.round(FW(img)*sc),Math.round(FH(img)*sc),seen,upd);
   var zb=el("button","zbtn","⤢");zb.setAttribute("aria-label","Zoom");zb.addEventListener("click",function(e){e.stopPropagation();openZoom(img,seen,upd)});
   pw.appendChild(zb);ov.appendChild(pw);
-  upd();ov.appendChild(card);
-  if(img.cap){var cp=el("p","",C(img.cap));cp.style.cssText="max-width:520px;font-size:14px;color:var(--fg);margin:8px 0";ov.appendChild(cp)}
+  upd();ov.appendChild(card);ov.appendChild(glBox);
+  if(img.cap){var ct=C(img.cap),ix=ct.indexOf(". "),ld=ix>0?ct.slice(0,ix+1):ct,rest=ix>0?ct.slice(ix+2):"";
+    ov.appendChild(el("p","lead",ld));if(rest)ov.appendChild(el("p","body",rest));
+    if(img.hs&&img.hs.length)ov.appendChild(el("p","src",X("Tüm noktaları bulursan sözlüğe yeni bir terim eklenir")))}
   ov.appendChild(el("div","src",X("Kaynak: ")+C(img.from)));
   var bt=el("div","btns");
   if(res){
