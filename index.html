@@ -25,8 +25,8 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
 .coin{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:999px;padding:6px 14px 6px 8px;font-weight:600}
 .coin i{width:22px;height:22px;border-radius:50%;background:var(--brass);display:inline-block;border:2px solid #9c7d33}
 .rank{color:var(--mut);font-size:13px}
-.big{width:100%;max-width:340px;padding:16px 20px;border-radius:999px;border:0;background:var(--brass);color:#1a1405;font:700 22px 'Space Grotesk',Inter,sans-serif;box-shadow:0 5px 0 #9c7d33}
-.big:active{transform:translateY(3px);box-shadow:0 2px 0 #9c7d33}
+.big{width:100%;max-width:340px;padding:16px 20px;border-radius:999px;border:0;background:var(--brass);color:#1a1405;font:700 22px 'Space Grotesk',Inter,sans-serif;box-shadow:0 5px 0 color-mix(in srgb,var(--brass) 55%,#000)}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--brass) 55%,#000)}
 .sub{margin:12px 0 6px;color:var(--mut);font-size:13px}
 .chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 8px;background:#3d7a52;color:#fff}
 .chip.d1{background:#b8892f}.chip.d2{background:#b5483a}.chip.d3{background:#6b4aa0}
@@ -183,11 +183,25 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
 .soonbox{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 16px;border:1px dashed var(--line);border-radius:14px;line-height:1.6}
 .soonbox b{display:block;color:var(--brass);font:700 18px 'Space Grotesk',Inter,sans-serif;margin-bottom:6px}
 .ov h3{font:700 16px 'Space Grotesk',Inter,sans-serif;color:var(--brass);max-width:560px;width:100%;margin:14px 0 4px}
+
+#catsv{background:#000;align-items:center;overflow-y:auto;z-index:5}
+#catsv .sym{position:fixed;left:50%;top:46%;width:130vmin;height:130vmin;margin:-65vmin 0 0 -65vmin;color:#d9b45c;opacity:.10;pointer-events:none;animation:symSpin 180s linear infinite}
+@keyframes symSpin{to{transform:rotate(360deg)}}
+#catsv .wrap{position:relative;padding-bottom:40px}
+#catsv h1{font:700 26px 'Space Grotesk',Inter,sans-serif;color:#e8e1cf;margin:14px 0 2px;text-align:center}
+#catsv .tag{color:#8c8a82;text-align:center;margin:0 0 18px}
+.cc{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;margin:7px 0;padding:15px 16px;border:1px solid color-mix(in srgb,var(--c) 45%,#000);border-left:5px solid var(--c);border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,#000),rgba(0,0,0,.55));color:#eee;text-align:left;cursor:pointer;font:600 18px 'Space Grotesk',Inter,sans-serif}
+.cc b{color:var(--c);font-weight:700}
+.cc small{display:block;font:500 12px Inter,sans-serif;color:#a9a79f;margin-top:3px}
+.cc .go{color:var(--c);font-size:22px}
+.cc.soon{opacity:.5}
 </style>
 </head><body>
 <div id="app">
+  <section id="catsv" class="view tab" hidden><svg class="sym" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".7"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="88" stroke-dasharray="1.5 3"/><path d="M100 18 179.7 156 20.3 156Z"/><path d="M100 182 20.3 44 179.7 44Z"/><circle cx="100" cy="100" r="36"/><circle cx="100" cy="100" r="4"/><path d="M100 6V30M100 170V194M6 100H30M170 100H194"/></svg><div class="wrap" id="catWrap"></div></section>
+
   <section id="home" class="view tab"><div class="wrap">
-    <div class="topbar"><span class="rank" id="hRank"></span><button class="gbtn" id="hGl">📖 <b id="hGn">0</b></button><span class="coin"><i></i><span id="hCoin">0</span></span></div>
+    <div class="topbar"><button class="gbtn" id="hBack" aria-label="Koleksiyonlar">☰</button><span class="rank" id="hRank"></span><button class="gbtn" id="hGl">📖 <b id="hGn">0</b></button><span class="coin"><i></i><span id="hCoin">0</span></span></div>
     <h1>Solve et Coagula</h1>
     <p class="tag">Simyanın gizli dilini parça parça çöz</p>
     <button class="big" id="bPlay">Seviye 1</button>
@@ -199,7 +213,6 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
   <section id="gallery" class="view tab"><div class="wrap">
     <h1>Galeri</h1>
     <p class="tag" id="gCnt"></p>
-    <div class="cats" id="cats"></div>
     <div class="gal" id="gal"></div>
     <div class="credit">Görseller kamu malı eserlerdir. Her görselin kaynağı bilgi ekranında yazılıdır.</div>
   </div></section>
@@ -225,13 +238,11 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
     <h1>Ayarlar</h1>
     <div class="set" style="margin-top:14px">
       <button class="sr" id="sSfx"><span>Sesler</span><i class="sw" id="swSfx"></i></button>
-      <button class="sr" id="sMus"><span>Müzik</span><i class="sw" id="swMus"></i></button>
       <button class="sr" id="sVib"><span>Titreşim</span><i class="sw" id="swVib"></i></button>
       <button class="sr" id="sFs"><span>Tam ekran</span><span style="color:var(--mut)">›</span></button>
     </div>
     <div class="set" style="margin-top:14px">
       <div class="sr" id="sLang"><span>Dil / Language</span><span class="lang"><button class="lg" id="lgTr"></button><button class="lg" id="lgEn"></button></span></div>
-      <button class="sr" id="sIntro"><span>Giriş hikâyesini izle</span><span style="color:var(--mut)">›</span></button>
       <button class="sr danger" id="sReset"><span>İlerlemeyi sıfırla</span><span>›</span></button>
     </div>
     <div class="set" style="margin-top:14px">
@@ -240,12 +251,12 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
       <button class="sr" id="sPriv"><span>Gizlilik Politikası</span><span style="color:var(--mut)">›</span></button>
     </div>
     <details class="det"><summary>Kaynaklar ve notlar</summary>
-      <div id="srcList"></div>
+      
       <p id="nt1"></p>
       <p id="nt2"></p>
       <p id="nt3"></p>
     </details>
-    <div class="ver">Solve et Coagula v10.0</div>
+    <div class="ver">Solve et Coagula v11.0</div>
   </div></section>
 
   <section id="play" class="view" hidden>
@@ -336,12 +347,12 @@ function applyLang(){
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 
 /* ---------- ilerleme ---------- */
-function fresh(){return {level:1,done:{},found:{},coins:0,earned:0,name:"",set:{sfx:true,music:true,vib:true},st:{solved:0,moves:0,hints:0,eyes:0,time:0,stars3:0,clean:0,hist:[]}}}
-var S=fresh();S.gl={};
+function fresh(){return {level:1,gl:{},lv:{},done:{},found:{},coins:0,earned:0,name:"",set:{sfx:true,music:true,vib:true},st:{solved:0,moves:0,hints:0,eyes:0,time:0,stars3:0,clean:0,hist:[]}}}
+var S=fresh();
 try{
   var sv=JSON.parse(localStorage.getItem("ay2")||"null");
   if(sv){
-    S.level=sv.level||1;S.done=sv.done||{};S.found=sv.found||{};S.coins=sv.coins||0;S.earned=sv.earned||0;S.name=sv.name||"";S.gl=sv.gl||{};
+    S.level=sv.level||1;S.done=sv.done||{};S.found=sv.found||{};S.coins=sv.coins||0;S.earned=sv.earned||0;S.name=sv.name||"";S.gl=sv.gl||{};S.lv=sv.lv||{simya:sv.level||1};S.level=S.lv.simya||1;
     if(sv.set)S.set={sfx:sv.set.sfx!==false,music:sv.set.music!==false,vib:sv.set.vib!==false,lang:sv.set.lang};
     if(sv.st){for(var k in S.st)if(sv.st[k]!=null)S.st[k]=sv.st[k]}
   }
@@ -352,7 +363,8 @@ function save(){try{localStorage.setItem("ay2",JSON.stringify(S))}catch(e){}}
 function foundCount(){var n=0;for(var k in S.found)n+=S.found[k].length;return n}
 function tierOf(L){return Math.min(3,Math.floor((L-1)/3))}
 function rankOf(L){var r=RANKS[0];RANKS.forEach(function(x){if(L>=x.from)r=x});return r}
-function puzzleFor(L){return {img:IMGS[(L-1)%IMGS.length],d:tierOf(L)}}
+function catList(){return IMGS.filter(function(m){return (m.cat||"simya")===CAT})}
+function puzzleFor(L){var l=catList();return {img:l[(L-1)%l.length],d:tierOf(L)}}
 var toastT=null;
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2200)}
 function vib(n){if(S.set.vib&&navigator.vibrate){try{navigator.vibrate(n)}catch(e){}}}
@@ -407,7 +419,7 @@ function nextChord(){
   musTimer=setTimeout(nextChord,(CLEN-.6)*1000);
 }
 function startMusic(){
-  if(!S.set.music)return;
+  return;
   if(MUSIC_URL){
     if(!mAudio){mAudio=new Audio(MUSIC_URL);mAudio.loop=true;mAudio.volume=.35}
     var p=mAudio.play();if(p&&p.catch)p.catch(function(){});return;
@@ -499,11 +511,11 @@ function playFx(img){
 
 /* ---------- gezinme ---------- */
 var CUR="home";
-var VIEWS=["home","gallery","stats","profile","settings","play"];
+var VIEWS=["catsv","home","gallery","stats","profile","settings","play"];
 function go(name){
   CUR=name;
   VIEWS.forEach(function(v){$(v).hidden=(v!==name)});
-  $("nav").hidden=(name==="play");
+  $("nav").hidden=(name==="play"||name==="catsv");if(name==="catsv")renderCats();
   Array.prototype.forEach.call($("nav").querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.go===name)});
   if(name==="home")renderHome();if(name==="gallery")renderGallery();if(name==="stats")renderStats();if(name==="profile")renderProfile();if(name==="settings")renderSettings();
 }
@@ -515,27 +527,54 @@ function renderHome(){
   $("hRank").textContent=X(r.n)+(S.name?" · "+S.name:"");$("hCoin").textContent=S.coins;$("hGn").textContent=Object.keys(S.gl).length+"/"+IMGS.length;
   $("bPlay").textContent=X("Seviye")+" "+S.level;
   var c=$("hDiff");c.textContent=X(TIERS[pz.d].n);c.className="chip d"+pz.d;
-  var box=$("coll");box.textContent="";var cnt=0;
-  IMGS.forEach(function(im){
+  var box=$("coll");box.textContent="";var cnt=0;var CL=catList();
+  var cm=catMeta(CAT);document.querySelector("#home .tag").textContent=T(cm[3],cm[4]);
+  CL.forEach(function(im){
     var done=!!S.done[im.id];if(done)cnt++;
     var th=el("div","th"+(done?"":" lock"));
     if(done){th.style.backgroundImage='url("'+im.src+'")';th.appendChild(el("div","nm",C(im.title)));th.addEventListener("click",function(){showInfo(im,null)})}
     else th.textContent="?";
     box.appendChild(th);
   });
-  $("hCnt").textContent=cnt+" / "+IMGS.length;
+  $("hCnt").textContent=cnt+" / "+CL.length;
 }
 $("bPlay").addEventListener("click",function(){userGesture();startPlay()});
 
 /* ---------- galeri ---------- */
-var CATS=[["simya","Simya","Alchemy"],["mason","Masonluk","Freemasonry"],["astro","Astroloji","Astrology"],["myth","Mitoloji","Mythology"],["tarot","Tarot","Tarot"],["buyu","Büyü ve Cadılık","Magic and Witchcraft"],["misir","Antik Mısır","Ancient Egypt"],["yunan","Antik Yunan","Ancient Greece"],["okult","Okültizm","Occultism"]],CAT="simya";
+var CATS=[
+["simya","Simya","Alchemy","Simyanın gizli dilini parça parça çöz","Decode alchemy's hidden language, piece by piece","#e2b846"],
+["mason","Masonluk","Freemasonry","Taşa gizlenmiş simgeleri çöz","Decode the symbols hidden in the stone","#9aa3ad"],
+["astro","Astroloji","Astrology","Gökyüzünün yazısını çöz","Read the writing of the heavens","#7b86e8"],
+["myth","Mitoloji","Mythology","Eski hikâyelerin simgelerini çöz","Decode the symbols of ancient tales","#d9823b"],
+["tarot","Tarot","Tarot","Kartların sakladığı anlamı çöz","Decode the meaning the cards conceal","#c2415a"],
+["buyu","Büyü ve Cadılık","Magic and Witchcraft","Gölgede kalan bilgiyi çöz","Decode the knowledge left in shadow","#a56be0"],
+["misir","Antik Mısır","Ancient Egypt","Nil kıyısındaki yazıtları çöz","Decode the writings of the Nile","#2fb5a8"],
+["yunan","Antik Yunan","Ancient Greece","Tanrıların ve filozofların izini sür","Follow the trail of gods and philosophers","#4f9fd8"],
+["okult","Okültizm","Occultism","Gizli olanın izini sür","Follow the trail of the hidden","#3fae7a"]],CAT="simya";
+function catMeta(id){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===id)return CATS[i];return CATS[0]}
+function applyTheme(id){var c=id?catMeta(id)[5]:"#d9b45c";document.documentElement.style.setProperty("--brass",c)}
+function pickCat(id){
+  var cnt=IMGS.filter(function(m){return (m.cat||"simya")===id}).length;
+  if(!cnt){toast(T("Bu koleksiyon çok yakında","This collection is coming soon"));return}
+  S.lv[CAT]=S.level;CAT=id;S.level=S.lv[id]||1;save();applyTheme(id);go("home");
+}
+function renderCats(){
+  applyTheme(null);
+  var w=$("catWrap");w.textContent="";
+  w.appendChild(el("h1","","Solve et Coagula"));
+  w.appendChild(el("p","tag",T("Bir koleksiyon seç","Choose a collection")));
+  CATS.forEach(function(c){
+    var list=IMGS.filter(function(m){return (m.cat||"simya")===c[0]}),n=list.length,done=list.filter(function(m){return S.done[m.id]}).length;
+    var b=el("button","cc"+(n?"":" soon"));b.style.setProperty("--c",c[5]);
+    var l=el("div","");l.appendChild(el("b","",T(c[1],c[2])));
+    l.appendChild(el("small","",n?(done+" / "+n+" "+T("levha","plates")):T("Çok yakında","Coming soon")));
+    b.appendChild(l);b.appendChild(el("span","go",n?"›":"🔒"));
+    b.addEventListener("click",function(){pickCat(c[0])});w.appendChild(b);
+  });
+}
+$("hBack").addEventListener("click",function(){S.lv[CAT]=S.level;save();go("catsv")});
 function T(a,b){return LANG==="en"?b:a}
 function renderGallery(){
-  var cb=$("cats");cb.textContent="";
-  CATS.forEach(function(c){var cnt=IMGS.filter(function(m){return (m.cat||"simya")===c[0]}).length;
-    var b=el("button","cat"+(c[0]===CAT?" on":"")+(cnt?"":" soon"),T(c[1],c[2]));
-    b.appendChild(el("small","",cnt?String(cnt):T("Yakında","Soon")));
-    b.addEventListener("click",function(){CAT=c[0];renderGallery()});cb.appendChild(b)});
   var box=$("gal");box.textContent="";var n=0,tot=0;
   var list=IMGS.filter(function(m){return (m.cat||"simya")===CAT});
   if(!list.length){var sb=el("div","soonbox");sb.appendChild(el("b","",T("Çok yakında","Coming soon")));sb.appendChild(document.createTextNode(T("Bu koleksiyon hazırlanıyor. Yeni levhalar eklendikçe burada açılacak.","This collection is being prepared. New plates will appear here as they are added.")));box.appendChild(sb)}
@@ -553,10 +592,8 @@ function renderGallery(){
 }
 /* ---------- giriş hikâyesi ---------- */
 var STORY=[
- {t:"Bir atölyenin kapısı aralık. Mum ışığında masanın üstüne eski resimler serilmiş. Bazılarının parçaları dağılmış.",e:"A workshop door stands ajar. By candlelight, old pictures lie spread across the table. Some have fallen to pieces.",i:4},
- {t:"Simyacılar bilgilerini düz yazmazdı. Güneş, ay, kurt, kurbağa, kuş; her simge başka bir şeyin kılığıydı. Bu levhalar o gizli dilin sayfaları.",e:"Alchemists never wrote plainly. The sun, the moon, the wolf, the toad, the bird: each symbol was another thing in disguise. These plates are pages of that secret language.",i:1},
- {t:"Parçaları yerine koy. Levha tamamlandıkça simgeler sana kendini açacak.",e:"Put the pieces back. As each plate is completed, its symbols will reveal themselves to you.",i:3},
- {t:"Çırak olarak giriyorsun. Kalfa, sonra Usta olabilirsin. Kapı aralık, içeri gir.",e:"You enter as an Apprentice. You may become a Fellowcraft, then a Master. The door is ajar. Come in.",i:0}
+ {t:"Bazı kapılar kilitli oldukları için değil, kimse sormadığı için kapalı kalır. Eski resimlerin içinde, gözümüzün önünde saklanan bir dil var.",e:"Some doors stay shut not because they are locked, but because no one thought to ask. Hidden in old pictures, in plain sight, there is a language.",i:3},
+ {t:"Simyacılar, masonlar, müneccimler ve büyücüler bildiklerini düz yazmadı; her şeyi bir simgenin içine sakladı. Parçaları yerine koy. Tamamladığın her levha, gizli olandan bir parçayı sana açacak.",e:"Alchemists, masons, astrologers and sorcerers never wrote plainly; they hid everything inside a symbol. Put the pieces back. Each plate you complete will open a little of what was hidden.",i:0}
 ];
 function showIntro(){
   var ov=$("intro"),k=0;ov.hidden=false;
@@ -566,17 +603,17 @@ function showIntro(){
     setTimeout(function(){bg.classList.add("on")},30);
     ov.appendChild(el("div","vg"));
     var lb=el("button","skip");lb.innerHTML=FLAG[LANG==="en"?"tr":"en"]+" "+(LANG==="en"?"TR":"EN");lb.style.display="flex";lb.style.gap="6px";lb.style.alignItems="center";var sv0=lb.querySelector("svg");sv0.style.cssText="width:20px;height:14px;border-radius:2px";lb.style.left="max(14px,env(safe-area-inset-left,0px))";lb.style.right="auto";lb.addEventListener("click",function(){LANG=LANG==="en"?"tr":"en";S.set.lang=LANG;save();applyLang();draw()});ov.appendChild(lb);
-    var sk=el("button","skip",X("Geç"));sk.addEventListener("click",end);ov.appendChild(sk);
+    var sk=el("button","skip",X("Geç"));sk.addEventListener("click",function(){if(k<STORY.length-1){k++;draw()}else end()});ov.appendChild(sk);
     var tx=el("div","tx");tx.appendChild(el("div","tt",LANG==="en"?STORY[k].e:STORY[k].t));
     var ds=el("div","dots");STORY.forEach(function(_,x){ds.appendChild(el("i",x===k?"on":""))});tx.appendChild(ds);
     var b=el("button","pill main",k<STORY.length-1?X("Devam"):X("Başla"));
     b.addEventListener("click",function(){if(k<STORY.length-1){k++;draw()}else end()});
     tx.appendChild(b);ov.appendChild(tx);
   }
-  function end(){ov.hidden=true;try{localStorage.setItem("ay2_intro","1")}catch(e){}go("home")}
+  function end(){ov.hidden=true;go("catsv")}
   draw();
 }
-$("sIntro").addEventListener("click",function(){userGesture();showIntro()});
+
 /* ---------- istatistik ---------- */
 function fmtTime(s){var m=Math.floor(s/60),h=Math.floor(m/60);return h?h+" "+X("sa")+" "+(m%60)+" "+X("dk"):m?m+" "+X("dk"):s+" "+X("sn")}
 function renderStats(){
@@ -612,15 +649,13 @@ $("pfName").addEventListener("input",function(){S.name=this.value.trim().slice(0
 
 /* ---------- ayarlar ---------- */
 function renderSettings(){
-  $("swSfx").className="sw"+(S.set.sfx?" on":"");$("swMus").className="sw"+(S.set.music?" on":"");$("swVib").className="sw"+(S.set.vib?" on":"");
-  var b=$("srcList");b.textContent="";
-  IMGS.forEach(function(m){var p=el("p","","• "+C(m.title)+": "+C(m.from));b.appendChild(p)});
+  $("swSfx").className="sw"+(S.set.sfx?" on":"");$("swVib").className="sw"+(S.set.vib?" on":"");
   $("lgTr").innerHTML=FLAG.tr+"<span>Türkçe</span>";$("lgEn").innerHTML=FLAG.en+"<span>English</span>";
   $("lgTr").className="lg"+(LANG==="tr"?" on":"");$("lgEn").className="lg"+(LANG==="en"?" on":"");
 }
 $("lgTr").addEventListener("click",function(){setLang("tr")});$("lgEn").addEventListener("click",function(){setLang("en")});
 $("sSfx").addEventListener("click",function(){S.set.sfx=!S.set.sfx;save();renderSettings()});
-$("sMus").addEventListener("click",function(){S.set.music=!S.set.music;save();renderSettings();if(S.set.music){initAudio();startMusic()}else stopMusic()});
+
 $("sVib").addEventListener("click",function(){S.set.vib=!S.set.vib;save();renderSettings();if(S.set.vib)vib(30)});
 $("sFs").addEventListener("click",function(){
   try{var d=document,r=d.documentElement;
@@ -905,8 +940,8 @@ function showAbout(){
    ["p",T("Şu an Simya koleksiyonu açık. Masonluk, Astroloji, Mitoloji, Tarot, Büyü ve Cadılık, Antik Mısır, Antik Yunan ve Okültizm koleksiyonları sonraki sürümlerde eklenecek.","The Alchemy collection is open now. Freemasonry, Astrology, Mythology, Tarot, Magic and Witchcraft, Ancient Egypt, Ancient Greece and Occultism will follow in later versions.")],
    ["h",T("Kullanılan görseller","Images used")],
    ["p",T("Oyundaki bütün görseller telif süresi dolmuş, kamu malı eserlerdir. Kaynakları Wikimedia Commons üzerinden doğrulanmıştır. Her görselin kaynağı ayrıca levhanın bilgi ekranında da yazılıdır.","All images in the game are public-domain works whose copyright has expired. Sources were checked through Wikimedia Commons. Each image's source is also shown on its plate screen.")]];
-  var seen={};IMGS.forEach(function(m){var f=C(m.from);b.push(["li",C(m.title)+": "+f])});
-  b.push(["h",T("Sürüm","Version")]);b.push(["p","Solve et Coagula v10.0"]);
+  b.push(["p",T("Her görselin kaynağı ve telif durumu, o levhanın bilgi ekranında en altta küçük harflerle yazılıdır.","Each image's source and copyright status is printed in small type at the bottom of its plate screen.")]);
+  b.push(["h",T("Sürüm","Version")]);b.push(["p","Solve et Coagula v11.0"]);
   pageOv(X("Hakkında"),b);
 }
 function showTerms(){
@@ -953,11 +988,11 @@ function showInfo(img,res){
   if(img.cap){var ct=C(img.cap),ix=ct.indexOf(". "),ld=ix>0?ct.slice(0,ix+1):ct,rest=ix>0?ct.slice(ix+2):"";
     ov.appendChild(el("p","lead",ld));if(rest)ov.appendChild(el("p","body",rest));
     if(img.hs&&img.hs.length)ov.appendChild(el("p","src",X("Tüm noktaları bulursan sözlüğe yeni bir terim eklenir")))}
-  ov.appendChild(el("div","src",X("Kaynak: ")+C(img.from)));
+  var srcd=el("div","src",X("Kaynak: ")+C(img.from));srcd.style.cssText="font-size:10.5px;opacity:.75;line-height:1.4";ov.appendChild(srcd);
   var bt=el("div","btns");
   if(res){
     var go2=el("button","pill main",X("Devam Et"));
-    go2.addEventListener("click",function(){S.level++;save();ov.hidden=true;G={};go("home")});
+    go2.addEventListener("click",function(){S.level++;S.lv[CAT]=S.level;save();ov.hidden=true;G={};go("home")});
     bt.appendChild(go2);
   }else{
     var cl=el("button","pill main",X("Kapat"));cl.addEventListener("click",function(){ov.hidden=true});bt.appendChild(cl);
@@ -967,8 +1002,8 @@ function showInfo(img,res){
 
 /* ---------- başlangıç ---------- */
 collectStatic();applyLang();
-go("home");
-try{if(!localStorage.getItem("ay2_intro"))showIntro()}catch(e){showIntro()}
+go("catsv");
+showIntro()
 window.__ay={playSnd:playSnd,playFx:playFx,showIntro:showIntro,G:function(){return G},S:function(){return S},IMGS:IMGS,performMove:performMove,startPlay:startPlay,groupOf:groupOf,countLinks:countLinks,go:go,QUOTES:QUOTES,tierOf:tierOf};
 })();
 </script>
