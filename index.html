@@ -103,7 +103,7 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
 @keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(1.2);opacity:0}}
 .hc{width:100%;max-width:520px;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0;font-size:14px}
 .hc b{color:var(--brass);display:block}
-.hc.dim{color:#f3d98b;background:rgba(214,170,70,.16);border-color:var(--brass);font-weight:600;text-align:center;font-size:15px}
+.hc.dim{color:#1a1409;background:#e2b846;border-color:#f3d98b;font-weight:700;text-align:center;font-size:14px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .pill{border-radius:999px;border:1px solid var(--line);background:var(--panel);padding:10px 16px;font-size:14px}
 .pill.main{background:var(--brass);color:#1a1405;border-color:var(--brass);font-weight:700;padding:12px 30px}
@@ -878,7 +878,7 @@ function showInfo(img,res){
   var seen=S.found[img.id]||(S.found[img.id]=[]),hs=img.hs||[];
   var card=el("div","hc dim");
   var glBox=el("div","");
-  function upd(){card.className="hc dim";card.textContent=hs.length?(X("Noktalara dokun ve simgeleri keşfet")+" ("+seen.length+" / "+hs.length+")"):X("Bu levha için henüz simge notu yok.");
+  function upd(){card.className="hc dim";card.textContent=hs.length?(X("Noktalara dokun ve simgeleri keşfet")+"\u00a0("+seen.length+"\u00a0/\u00a0"+hs.length+")"):X("Bu levha için henüz simge notu yok.");
     if(hs.length&&seen.length>=hs.length&&!S.gl[img.id]&&GL[img.id]){S.gl[img.id]=1;S.coins+=25;S.earned+=25;save();var g=gloss(img.id);
       glBox.textContent="";var nt=el("div","newt");nt.appendChild(el("b","",X("YENİ TERİM")+" · +25"));nt.appendChild(el("strong","",g.t));nt.appendChild(el("span","",g.d));glBox.appendChild(nt);
       try{sfxWin()}catch(e){}}}
