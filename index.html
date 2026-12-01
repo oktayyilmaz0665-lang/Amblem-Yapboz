@@ -263,7 +263,7 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
       <p id="nt2"></p>
       <p id="nt3"></p>
     </details>
-    <div class="ver">Solve et Coagula v12.0</div>
+    <div class="ver">Solve et Coagula v13.0</div>
   </div></section>
 
   <section id="play" class="view" hidden>
@@ -532,7 +532,7 @@ Array.prototype.forEach.call($("nav").querySelectorAll("button"),function(b){b.a
 /* ---------- ana ekran ---------- */
 function renderHome(){
   var pz=puzzleFor(S.level),r=rankOf(S.level);
-  $("hRank").textContent=X(r.n)+(S.name?" · "+S.name:"");$("hCoin").textContent=S.coins;$("hGn").textContent=Object.keys(S.gl).length+"/"+IMGS.length;
+  $("hRank").textContent=X(r.n)+(S.name?" · "+S.name:"");$("hCoin").textContent=S.coins;$("hGn").textContent=glCount();
   $("bPlay").textContent=X("Seviye")+" "+S.level;
   var c=$("hDiff");c.textContent=X(TIERS[pz.d].n);c.className="chip d"+pz.d;
   var box=$("coll");box.textContent="";var cnt=0;var CL=catList();
@@ -926,6 +926,8 @@ e_m10:["Büyük Mimar","Masonlukta evrenin yaratıcısına verilen ad. Geometri 
 e_m11:["Yemin (Obligation)","Mason adayının törende verdiği bağlayıcı söz. Gizlilik ve kardeşlik üzerine kuruludur.","The Obligation","The binding promise a candidate makes in the ceremony. It rests on secrecy and brotherhood."],
 e_m12:["Kardeşlik (Fraternité)","Masonluğun üç temel ilkesinden biri. Fransız ihtilalindeki \"Özgürlük, Eşitlik, Kardeşlik\" sloganıyla da anılır.","Brotherhood (Fraternité)","One of Freemasonry\'s core principles, also echoed in the French Revolution\'s \"Liberty, Equality, Fraternity\"."],
 e_ss33:["Rubedo (Kızıllaşma)","Büyük işin son aşaması: kırmızı, olgunluk ve tamamlanma.","Rubedo","The last stage of the great work: red, ripeness and completion."]};
+function glName(){var c=catMeta(CAT);return T(c[1]+" Sözlüğü",c[2]+" Glossary")}
+function glCount(){var l=catList();return l.filter(function(m){return S.gl[m.id]}).length+"/"+l.length}
 function gloss(id){var g=GL[id];if(!g)return null;return LANG==="en"?{t:g[2],d:g[3]}:{t:g[0],d:g[1]}}
 function celebrate(img,res,done){
   var c=el("div","cel");c.appendChild(el("div","burst"));c.appendChild(el("div","glyph","✦"));
@@ -937,8 +939,8 @@ function celebrate(img,res,done){
 }
 function showGloss(){
   var ov=$("info");ov.textContent="";ov.hidden=false;ov.scrollTop=0;
-  ov.appendChild(el("h2","",X("Simya Sözlüğü")+" "+Object.keys(S.gl).length+"/"+IMGS.length));
-  IMGS.forEach(function(im){var g=gloss(im.id);if(!g)return;
+  ov.appendChild(el("h2","",glName()+" "+glCount()));
+  catList().forEach(function(im){var g=gloss(im.id);if(!g)return;
     var b=el("div","gl"+(S.gl[im.id]?"":" lock"));
     if(S.gl[im.id]){b.appendChild(el("strong","",g.t));b.appendChild(el("span","",g.d))}
     else{b.appendChild(el("strong","","? — "+C(im.title)));b.appendChild(el("span","",X("Tüm noktaları bulursan sözlüğe yeni bir terim eklenir")))}
@@ -961,7 +963,7 @@ function showAbout(){
    ["h",T("Kullanılan görseller","Images used")],
    ["p",T("Oyundaki bütün görseller telif süresi dolmuş, kamu malı eserlerdir. Kaynakları Wikimedia Commons üzerinden doğrulanmıştır. Her görselin kaynağı ayrıca levhanın bilgi ekranında da yazılıdır.","All images in the game are public-domain works whose copyright has expired. Sources were checked through Wikimedia Commons. Each image's source is also shown on its plate screen.")]];
   b.push(["p",T("Her görselin kaynağı ve telif durumu, o levhanın bilgi ekranında en altta küçük harflerle yazılıdır.","Each image's source and copyright status is printed in small type at the bottom of its plate screen.")]);
-  b.push(["h",T("Sürüm","Version")]);b.push(["p","Solve et Coagula v12.0"]);
+  b.push(["h",T("Sürüm","Version")]);b.push(["p","Solve et Coagula v13.0"]);
   pageOv(X("Hakkında"),b);
 }
 function showTerms(){
