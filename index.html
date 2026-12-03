@@ -198,6 +198,28 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
 .bk{align-self:flex-start;margin:0 0 8px}
 .cc.exit{--c:#8a8f98;justify-content:center;margin-top:18px;font-size:16px}
 .cc.exit b{color:#aab}
+
+#intro{background:linear-gradient(180deg,#bfe6ff 0%,#fff3cf 52%,#ffe2a6 100%)}
+#intro .vg{background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.55),transparent 60%),linear-gradient(transparent 42%,rgba(255,243,207,.94) 74%)}
+#intro .tt{color:#4a3410;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#intro .dots i{background:#d8c28e}
+#intro .dots i.on{background:#c98a1b}
+#intro .skip{background:rgba(255,255,255,.72);color:#4a3410;border-color:rgba(160,110,20,.35)}
+#intro .ia{position:absolute;left:50%;top:calc(92px + env(safe-area-inset-top,0px));width:min(82vw,350px);aspect-ratio:1;transform:translateX(-50%);filter:drop-shadow(0 10px 26px rgba(214,150,30,.45))}
+#intro .ia svg{width:100%;height:100%;overflow:visible;display:block}
+#intro .ia .pc{animation:ifly 1.2s cubic-bezier(.2,.9,.3,1.15) both,iwob 5s ease-in-out 3.4s infinite}
+#intro .ia.st .pc{animation:iwob 5s ease-in-out infinite}
+#intro .ia .pc.fix{animation:ifly 1.2s cubic-bezier(.2,.9,.3,1.15) both}
+#intro .ia.st .pc.fix{animation:none}
+@keyframes ifly{from{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.7);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+@keyframes iwob{0%,62%,100%{transform:none}72%{transform:translate(var(--wx),var(--wy)) rotate(var(--wr))}86%{transform:translate(calc(var(--wx)*.2),calc(var(--wy)*.2)) rotate(calc(var(--wr)*.2))}}
+#intro .ia .rays{animation:ispin 50s linear infinite;transform-origin:150px 140px}
+@keyframes ispin{to{transform:rotate(360deg)}}
+#intro .ia .sp{position:absolute;width:14px;height:14px;background:radial-gradient(circle,#fff 0 25%,rgba(255,255,255,0) 70%);border-radius:50%;animation:itw 2.6s ease-in-out infinite}
+@keyframes itw{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1.3);opacity:1}}
+#intro .bk{position:absolute;bottom:-20px;border-radius:50%;background:rgba(255,255,255,.55);animation:ibk 9s linear infinite}
+@keyframes ibk{from{transform:translateY(0);opacity:0}15%{opacity:.8}to{transform:translateY(-70vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){#intro .ia .pc,#intro .ia .rays,#intro .ia .sp,#intro .bk{animation:none!important}}
 </style>
 </head><body>
 <div id="app">
@@ -605,12 +627,60 @@ var STORY=[
  {t:"Bazı kapılar kilitli oldukları için değil, kimse sormadığı için kapalı kalır. Eski resimlerin içinde, gözümüzün önünde saklanan bir dil var.",e:"Some doors stay shut not because they are locked, but because no one thought to ask. Hidden in old pictures, in plain sight, there is a language.",i:3},
  {t:"Simyacılar, masonlar, müneccimler ve büyücüler bildiklerini düz yazmadı; her şeyi bir simgenin içine sakladı. Parçaları yerine koy. Tamamladığın her levha, gizli olandan bir parçayı sana açacak.",e:"Alchemists, masons, astrologers and sorcerers never wrote plainly; they hid everything inside a symbol. Put the pieces back. Each plate you complete will open a little of what was hidden.",i:0}
 ];
+
+function introArt(fly){
+  var NS="http://www.w3.org/2000/svg",SZ=100,cols=["#e2b846","#9aa3ad","#7b86e8","#d9823b","#c2415a","#a56be0","#2fb5a8","#4f9fd8","#3fae7a"];
+  function e(n,a,p){var x=document.createElementNS(NS,n);for(var k in a)x.setAttribute(k,a[k]);if(p)p.appendChild(x);return x}
+  var wrap=el("div","ia"+(fly?"":" st"));
+  var svg=e("svg",{viewBox:"0 0 300 300"});wrap.appendChild(svg);
+  var df=e("defs",{},svg);
+  var g1=e("linearGradient",{id:"isk",x1:0,y1:0,x2:0,y2:1},df);e("stop",{offset:"0","stop-color":"#6fc3ff"},g1);e("stop",{offset:".62","stop-color":"#ffe9a6"},g1);e("stop",{offset:"1","stop-color":"#ffd27a"},g1);
+  var g2=e("radialGradient",{id:"isn"},df);e("stop",{offset:"0","stop-color":"#fffbd0"},g2);e("stop",{offset:".55","stop-color":"#ffd23f"},g2);e("stop",{offset:"1","stop-color":"#ff9f1c"},g2);
+  function scene(){
+    var g=document.createElementNS(NS,"g");
+    e("rect",{width:300,height:300,fill:"url(#isk)"},g);
+    e("ellipse",{cx:70,cy:92,rx:34,ry:11,fill:"#fff",opacity:.85},g);e("ellipse",{cx:92,cy:84,rx:22,ry:10,fill:"#fff",opacity:.85},g);
+    e("ellipse",{cx:238,cy:112,rx:30,ry:10,fill:"#fff",opacity:.8},g);e("ellipse",{cx:256,cy:104,rx:18,ry:8,fill:"#fff",opacity:.8},g);
+    var r=e("g",{"class":"rays"},g);
+    for(var i=0;i<20;i++){var a=i*18*Math.PI/180,a2=(i*18+7)*Math.PI/180,L=i%2?96:116;
+      e("path",{d:"M"+(150+Math.cos(a)*56)+" "+(140+Math.sin(a)*56)+"L"+(150+Math.cos(a+.157)*L)+" "+(140+Math.sin(a+.157)*L)+"L"+(150+Math.cos(a2+.157)*56)+" "+(140+Math.sin(a2+.157)*56)+"Z",fill:i%2?"#ffe27a":"#ffc531",opacity:.9},r)}
+    e("circle",{cx:150,cy:140,r:56,fill:"url(#isn)"},g);
+    e("circle",{cx:150,cy:140,r:44,fill:"none",stroke:"#fff",opacity:.6,"stroke-width":2},g);
+    var st="";for(var j=0;j<16;j++){var rr=j%2?12:34,aa=j*22.5*Math.PI/180-Math.PI/2;st+=(j?"L":"M")+(150+Math.cos(aa)*rr)+" "+(140+Math.sin(aa)*rr)}
+    e("path",{d:st+"Z",fill:"#fff",opacity:.92},g);
+    cols.forEach(function(c,k){var a=k*40*Math.PI/180-Math.PI/2;var x=150+Math.cos(a)*128,y=140+Math.sin(a)*128;e("circle",{cx:x,cy:y,r:9,fill:c,stroke:"#fff","stroke-width":2.5},g);e("circle",{cx:x-2.5,cy:y-3,r:2.6,fill:"#fff",opacity:.75},g)});
+    e("path",{d:"M52 28a24 24 0 1 0 0 42a18 18 0 1 1 0-42z",fill:"#fff8d6"},g);
+    e("path",{d:"M248 24l5 13l13 5l-13 5l-5 13l-5-13l-13-5l13-5z",fill:"#fff"},g);
+    e("path",{d:"M0 252Q70 214 150 244T300 230V300H0z",fill:"#34b88a"},g);
+    e("path",{d:"M0 276Q90 248 170 270T300 258V300H0z",fill:"#1f9d72"},g);
+    e("path",{d:"M0 292Q110 270 200 288T300 282V300H0z",fill:"#167e5c"},g);
+    return g}
+  function hs(a,b,c){var x=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return x-Math.floor(x)}
+  function sg(r,c,k){return hs(r,c,k)>.5?1:-1}
+  function edge(x,y,dx,dy,sg_){var n=[dy,-dx],P=function(t,o){return (x+dx*t*SZ+n[0]*o*SZ*sg_).toFixed(1)+" "+(y+dy*t*SZ+n[1]*o*SZ*sg_).toFixed(1)};
+    if(!sg_)return"L"+P(1,0);
+    return"L"+P(.4,0)+"C"+P(.4,.05)+","+P(.36,.07)+","+P(.36,.12)+"C"+P(.36,.22)+","+P(.43,.27)+","+P(.5,.27)+"C"+P(.57,.27)+","+P(.64,.22)+","+P(.64,.12)+"C"+P(.64,.07)+","+P(.6,.05)+","+P(.6,0)+"L"+P(1,0)}
+  var cp=e("g",{},svg),fl=[[-190,-120,-40],[40,-210,25],[210,-130,50],[-210,30,-30],[0,-30,0],[220,60,35],[-170,170,40],[20,220,-25],[190,190,-45]];
+  for(var r=0;r<3;r++)for(var c=0;c<3;c++){
+    var x=c*SZ,y=r*SZ,top=r?-sg(r-1,c,1):0,right=c<2?sg(r,c,2):0,bot=r<2?sg(r,c,1):0,left=c?-sg(r,c-1,2):0;
+    var d="M"+x+" "+y+edge(x,y,1,0,top)+edge(x+SZ,y,0,1,right)+edge(x+SZ,y+SZ,-1,0,bot)+edge(x,y+SZ,0,-1,left)+"Z";
+    var i=r*3+c,id="icp"+i;
+    var cl=e("clipPath",{id:id},df);e("path",{d:d},cl);
+    var pc=e("g",{"class":"pc"+(i===5?"":" fix")},svg);
+    pc.style.transformOrigin=(x+50)+"px "+(y+50)+"px";
+    var f=fl[i];pc.style.setProperty("--dx",f[0]+"px");pc.style.setProperty("--dy",f[1]+"px");pc.style.setProperty("--r",f[2]+"deg");
+    pc.style.setProperty("--wx","30px");pc.style.setProperty("--wy","-34px");pc.style.setProperty("--wr","9deg");
+    pc.style.animationDelay=(i===5?(.15*i)+"s,3.4s":(.12*i)+"s");
+    var cg=e("g",{"clip-path":"url(#"+id+")"},pc);cg.appendChild(scene());
+    e("path",{d:d,fill:"none",stroke:"rgba(255,255,255,.85)","stroke-width":1.6},pc)}
+  [[8,24],[88,6],[20,62],[78,76],[48,14],[90,40]].forEach(function(p,k){var s=el("i","sp");s.style.left=p[0]+"%";s.style.top=p[1]+"%";s.style.animationDelay=(k*.45+(fly?1.6:0))+"s";wrap.appendChild(s)});
+  return wrap}
 function showIntro(){
   var ov=$("intro"),k=0;ov.hidden=false;
   function draw(){
     ov.textContent="";
-    var bg=el("div","bgi");bg.style.backgroundImage='url("'+IMGS[STORY[k].i%IMGS.length].src+'")';ov.appendChild(bg);
-    setTimeout(function(){bg.classList.add("on")},30);
+    for(var q=0;q<7;q++){var bk=el("i","bk");var z=10+q*5;bk.style.cssText="left:"+(8+q*14)+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+(q*1.3)+"s;animation-duration:"+(8+q)+"s";ov.appendChild(bk)}
+    ov.appendChild(introArt(k===0));
     ov.appendChild(el("div","vg"));
     var lb=el("button","skip");lb.innerHTML=FLAG[LANG==="en"?"tr":"en"]+" "+(LANG==="en"?"TR":"EN");lb.style.display="flex";lb.style.gap="6px";lb.style.alignItems="center";var sv0=lb.querySelector("svg");sv0.style.cssText="width:20px;height:14px;border-radius:2px";lb.style.left="max(14px,env(safe-area-inset-left,0px))";lb.style.right="auto";lb.addEventListener("click",function(){LANG=LANG==="en"?"tr":"en";S.set.lang=LANG;save();applyLang();draw()});ov.appendChild(lb);
     var sk=el("button","skip",X("Geç"));sk.addEventListener("click",function(){if(k<STORY.length-1){k++;draw()}else end()});ov.appendChild(sk);
@@ -897,6 +967,8 @@ function openZoom(img,seen,onSeen){
   zs.scrollLeft=(w-window.innerWidth)/2;
 }
 var GL={
+e_my_ygg:["Yggdrasil", "İskandinav mitolojisinde evreni ve dokuz dünyayı taşıyan dev dünya ağacı. Kökleri, gövdesi ve dalları farklı diyarları birbirine bağlar.", "Yggdrasil", "In Norse mythology the giant world tree that bears the cosmos and its nine worlds. Roots, trunk and branches link the different realms."],
+e_my_vou:["Adonis", "Yunan ve Roma mitinde Venüs\'ün sevdiği güzel genç avcı. Bir yaban domuzu tarafından öldürülür ve kanından anemon çiçeği bittiği anlatılır.", "Adonis", "In Greek and Roman myth the beautiful young hunter loved by Venus. He is killed by a wild boar, and anemones are said to spring from his blood."],
 e_my_dae:["Labirent", "Girit efsanesinde Minotor\'u saklamak için yapılmış, çıkışı bulunamayan yapı. Sonraları karmaşık yolun ve iç yolculuğun simgesi oldu.", "The Labyrinth", "In the Cretan legend, the maze built to hold the Minotaur, from which no one found the way out. It later became a symbol of a tangled path and the inner journey."],
 e_my_ath:["Altın-Fildişi Heykel (Krizelefantin)", "Yunan sanatında gövdesi fildişi, giysisi altın levhalarla kaplanan dev heykel tekniği. Athena Parthenos bu türün en ünlü örneklerindendir.", "Chryselephantine Statue", "A Greek technique for colossal statues with ivory flesh and gold-plated garments. The Athena Parthenos is among the most famous examples."],
 e_my_jul:["Trimurti", "Hint geleneğinde yaratıcı Brahma, koruyucu Vishnu ve dönüştürücü Shiva\'dan oluşan üçlü. Resimde üçü bir arada görünür.", "The Trimurti", "In Hindu tradition the triad of Brahma the creator, Vishnu the preserver and Shiva the transformer. The picture shows all three together."],
