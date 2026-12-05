@@ -33,7 +33,7 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
 .sec{width:100%;display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px;color:var(--mut);font-size:13px}
 .coll{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 .th{aspect-ratio:1;border-radius:12px;background:var(--panel) center/cover no-repeat;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:26px;cursor:pointer;position:relative;overflow:hidden}
-.th.lock{cursor:default}.btn3{display:flex;gap:10px;width:100%;max-width:420px;margin-top:6px}.btn3 .pill{flex:1 1 0;min-width:0;padding:12px 4px;text-align:center;white-space:nowrap}.pill:disabled{opacity:.35}.xcl{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));right:12px;z-index:70;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:16px;cursor:pointer}.sh{grid-column:1/-1;margin:12px 2px 0;padding-left:10px;border-left:3px solid var(--brass);text-align:left}.sh b{display:block;font-size:15px;color:var(--brass)}.sh small{color:var(--mut);font-size:12px}
+.th.lock{cursor:default}.th.lock,.th.nx{background:linear-gradient(145deg,var(--brass),rgba(0,0,0,.45)),var(--brass);border-color:var(--brass)}.th.lock{opacity:.4;filter:saturate(.7)}.th.nx{cursor:pointer;animation:nxg 2.2s ease-in-out infinite}@keyframes nxg{0%,100%{box-shadow:0 0 6px var(--brass)}50%{box-shadow:0 0 20px var(--brass)}}.th .tn{position:absolute;right:8px;bottom:5px;font-size:11px;font-weight:700;color:#1a1405;opacity:.75}.btn3{display:flex;gap:10px;width:100%;max-width:420px;margin-top:6px}.btn3 .pill{flex:1 1 0;min-width:0;padding:12px 4px;text-align:center;white-space:nowrap}.pill:disabled{opacity:.35}.xcl{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));right:12px;z-index:70;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:16px;cursor:pointer}.sh{grid-column:1/-1;margin:12px 2px 0;padding-left:10px;border-left:3px solid var(--brass);text-align:left}.sh b{display:block;font-size:15px;color:var(--brass)}.sh small{color:var(--mut);font-size:12px}
 .th .nm{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:11px;padding:14px 6px 4px;color:#fff;text-align:center}
 /* tiles, lists */
 .tiles{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -684,6 +684,7 @@ function showBadge(sid,res){
   cl.addEventListener("click",close);row.appendChild(sh);row.appendChild(cl);bt.appendChild(row);ov.appendChild(bt);
   var xb=el("button","xcl","✕");xb.addEventListener("click",close);ov.appendChild(xb);
 }
+function logoSVG(){var p="";for(var k=0;k<16;k++){var a=(k*Math.PI/8-Math.PI/2),r=k%2?19:31;p+=(k?"L":"M")+(Math.cos(a)*r).toFixed(1)+" "+(Math.sin(a)*r).toFixed(1)}return '<svg viewBox="-50 -50 100 100" width="62%" height="62%" aria-hidden="true" style="color:#1a1405;opacity:.85"><circle r="40" fill="none" stroke="currentColor" stroke-width="2.5"/><circle r="35" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.5 2.5"/><path d="'+p+'Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="0" cy="-4" r="6.5" fill="currentColor"/><path d="M-3.5 0 L-6 14 H6 L3.5 0Z" fill="currentColor"/></svg>'}
 function renderHome(){
   S.level=firstOpen();
   var pz=puzzleFor(S.level),r=rankOf(S.level);
@@ -692,12 +693,14 @@ function renderHome(){
   $("bPlay").textContent=(SERI&&serDone(SERI,CAT))?"\ud83c\udfc5 "+T("Seri tamamlandı","Series complete"):catComplete(CAT)?"\ud83c\udfc5 "+T("Tüm levhalar tamamlandı","All plates completed"):X("Seviye")+" "+S.level;
   var c=$("hDiff");c.textContent=X(TIERS[pz.d].n);c.className="chip d"+pz.d;
   var box=$("coll");box.textContent="";var cnt=0;var CL=serPlates();
-  var cm=catMeta(CAT);document.querySelector("#home .tag").textContent=T(cm[3],cm[4]);var _ms=SERI&&multiSer(CAT);if(_ms){var sd0=serDefOf(CAT,SERI);document.querySelector("#home .tag").textContent=T(sd0[1],sd0[2])+" · "+T(sd0[3],sd0[4])}$("hColl").textContent=_ms?T("‹ Seriler","‹ Series"):T("‹ Koleksiyonlar","‹ Collections");
+  var cm=catMeta(CAT);document.querySelector("#home .tag").textContent=T(cm[3],cm[4]);var _ms=SERI&&multiSer(CAT);var _sd=(SERI&&serDone(SERI,CAT))||catComplete(CAT);$("bPlay").hidden=!_sd;document.querySelector("#home .sub").hidden=true;if(_ms){var sd0=serDefOf(CAT,SERI);document.querySelector("#home .tag").textContent=T(sd0[1],sd0[2])+" · "+T(sd0[3],sd0[4])}$("hColl").textContent=_ms?T("‹ Seriler","‹ Series"):T("‹ Koleksiyonlar","‹ Collections");
+  var nxI=-1;for(var z=0;z<CL.length;z++)if(!S.done[CL[z].id]){nxI=z;break}
   CL.forEach(function(im,ix){serHead(CL,ix,box);
     var done=!!S.done[im.id];if(done)cnt++;
-    var th=el("div","th"+(done?"":" lock"));
+    var isN=(ix===nxI),th=el("div","th"+(done?"":(isN?" nx":" lock")));
     if(done){th.style.backgroundImage='url("'+im.src+'")';th.appendChild(el("div","nm",C(im.title)));th.addEventListener("click",function(){showInfo(im,null)})}
-    else th.textContent="?";
+    else{th.innerHTML=logoSVG();th.appendChild(el("span","tn",String(ix+1)));
+      th.addEventListener("click",function(){if(isN||DEV){userGesture();S.level=catList().indexOf(im)+1;S.lv[CAT]=S.level;save();startPlay()}else toast(T("Önce sıradaki levhayı çöz","Solve the plate before it first"))})}
     box.appendChild(th);
   });
   $("hCnt").textContent=cnt+" / "+CL.length;
