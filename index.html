@@ -614,8 +614,9 @@ function serHead(L,i,box){
   var d=((window.SERIES||{})[CAT]||[]).filter(function(x){return x[0]===sid})[0];if(!d)return;
   var tot=L.filter(function(m){return m.ser===sid}),dn=tot.filter(function(m){return S.done[m.id]}).length;
   var h=el("div","sh"),b=el("b","",T(d[1],d[2]));h.appendChild(b);h.appendChild(el("small","",T(d[3],d[4])+" · "+dn+" / "+tot.length));box.appendChild(h)}
+function firstOpen(){var L=catList();for(var i=0;i<L.length;i++)if(!S.done[L[i].id])return i+1;return Math.max(1,L.length)}
 function renderHome(){
-  (function(){var L=catList();while(S.level<L.length&&L[S.level-1]&&S.done[L[S.level-1].id])S.level++})();
+  S.level=firstOpen();
   var pz=puzzleFor(S.level),r=rankOf(S.level);
   $("hRank").textContent=X(r.n)+(S.name?" · "+S.name:"");$("hCoin").textContent=S.coins;$("hGn").textContent=symCount();
   var nAll=catList().length;if(S.level>nAll)S.level=nAll;
@@ -1508,8 +1509,8 @@ function showInfo(img,res){
   if(img.ana||img.story){var anb=el("button","pill main",T("Eserin yorumu","About this work"));anb.addEventListener("click",function(){showAna(img,res)});bt.appendChild(anb)}
   var shb=el("button","pill main",T("Paylaş","Share"));shb.addEventListener("click",function(){showShare(img)});bt.appendChild(shb);
   if(res){
-    var go2=el("button","pill main",X("Devam Et"));
-    go2.addEventListener("click",function(){var n=catList().length;if(S.level<n)S.level++;S.lv[CAT]=S.level;save();ov.hidden=true;G={};go("home");if(catComplete(CAT)&&res.cert)showCert(CAT)});
+    var go2=el("button","pill main",T("Sonraki","Next"));
+    go2.addEventListener("click",function(){S.level=firstOpen();S.lv[CAT]=S.level;save();ov.hidden=true;G={};go("home");if(catComplete(CAT)&&res.cert)showCert(CAT)});
     bt.appendChild(go2);
   }else{
     var cl=el("button","pill main",X("Kapat"));cl.addEventListener("click",function(){ov.hidden=true});bt.appendChild(cl);
