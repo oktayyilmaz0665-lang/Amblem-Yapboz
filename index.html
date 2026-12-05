@@ -1365,7 +1365,7 @@ function showInfo(img,res){
   pw.appendChild(zb);ov.appendChild(pw);
   upd();ov.appendChild(card);ov.appendChild(glBox);
   if(img.cap){var ct=C(img.cap),ix=ct.indexOf(". "),ld=ix>0?ct.slice(0,ix+1):ct,rest=ix>0?ct.slice(ix+2):"";
-    ov.appendChild(el("p","lead",ld));if(rest)ov.appendChild(el("p","body",rest));
+    if(!img.ana){ov.appendChild(el("p","lead",ld));if(rest)ov.appendChild(el("p","body",rest))}
     if(img.hs&&img.hs.length)ov.appendChild(el("p","src",T("Simge notları yorum niteliğindedir; kaynak ve kesinlik düzeyi levhadan levhaya değişir.","Symbol notes are interpretive; sources and certainty vary from plate to plate.")))}
   var BN="background:rgba(217,180,92,.14);border:1px solid var(--brass);border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center;font-size:14px;color:var(--fg);max-width:560px;width:100%;box-sizing:border-box";
   if(res&&res.unlock&&res.unlock.length){var ub=el("div","");ub.style.cssText=BN;ub.textContent="🔓 "+T("Yeni koleksiyon açıldı: ","New collection unlocked: ")+res.unlock.join(", ");ov.appendChild(ub)}
