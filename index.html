@@ -274,6 +274,10 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
 .menubox{position:absolute;left:12px;top:calc(62px + env(safe-area-inset-top,0px));min-width:240px;background:#141b27;border:1px solid var(--brass,#d9b04a);border-radius:14px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
 .menubox .sr{display:flex;width:100%;background:none;border:0;color:var(--fg);padding:13px 14px;font:600 15px Inter,sans-serif;text-align:left;cursor:pointer;border-radius:10px}
 .menubox .sr:active{background:rgba(255,255,255,.08)}
+
+.gchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 4px}
+.gchip{background:var(--panel);color:var(--fg);border:1.5px solid var(--cc,#888);border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif;cursor:pointer;opacity:.8}
+.gchip.on{background:var(--cc,#888);color:#14100a;opacity:1}
 </style>
 </head><body>
 <div id="app">
@@ -293,6 +297,7 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
   <section id="gallery" class="view tab"><div class="wrap">
     <button class="gbtn bk" data-back="1">‹ Geri</button>
     <h1>Galeri</h1>
+    <div class="gchips" id="gChips"></div>
     <p class="tag" id="gCnt"></p>
     <div class="gal" id="gal"></div>
     <div class="credit">Görseller kamu malı eserlerdir. Her görselin kaynağı bilgi ekranında yazılıdır.</div>
@@ -669,6 +674,12 @@ function renderCats(){
 $("hBack").addEventListener("click",showMenu);$("hColl").addEventListener("click",function(){S.lv[CAT]=S.level;save();go("catsv")});
 function T(a,b){return LANG==="en"?b:a}
 function renderGallery(){
+  if(window.__files&&window.__files[CAT]&&!(window.__ld&&window.__ld[CAT])){loadCat(CAT,function(){if(CUR==="gallery")renderGallery()});return}
+  var chips=$("gChips");chips.textContent="";
+  CATS.forEach(function(c){if(!IMGS.some(function(m){return (m.cat||"simya")===c[0]}))return;
+    var ch=el("button","gchip"+(c[0]===CAT?" on":""),T(c[1],c[2]));ch.style.setProperty("--cc",c[5]);
+    ch.addEventListener("click",function(){if(c[0]===CAT)return;S.lv[CAT]=S.level;loadCat(c[0],function(){CAT=c[0];S.level=S.lv[c[0]]||1;save();applyTheme(c[0]);renderGallery()})});
+    chips.appendChild(ch)});
   var box=$("gal");box.textContent="";var n=0,tot=0;
   var list=IMGS.filter(function(m){return (m.cat||"simya")===CAT});
   if(!list.length){var sb=el("div","soonbox");sb.appendChild(el("b","",T("Çok yakında","Coming soon")));sb.appendChild(document.createTextNode(T("Bu koleksiyon hazırlanıyor. Yeni levhalar eklendikçe burada açılacak.","This collection is being prepared. New plates will appear here as they are added.")));box.appendChild(sb)}
