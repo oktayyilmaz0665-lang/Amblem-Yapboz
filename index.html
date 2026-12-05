@@ -269,13 +269,19 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
 .gch small{font-weight:600;color:var(--lk,#e0b84c);white-space:nowrap}
 .gcb{padding:0 12px 10px}.gcb .sg{background:rgba(255,255,255,.04);margin:6px 0}
 .gpl{font-size:11px;opacity:.7;margin-bottom:2px}
+
+.menu{position:fixed;inset:0;z-index:90}.menubk{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.menubox{position:absolute;left:12px;top:calc(62px + env(safe-area-inset-top,0px));min-width:240px;background:#141b27;border:1px solid var(--brass,#d9b04a);border-radius:14px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.menubox .sr{display:flex;width:100%;background:none;border:0;color:var(--fg);padding:13px 14px;font:600 15px Inter,sans-serif;text-align:left;cursor:pointer;border-radius:10px}
+.menubox .sr:active{background:rgba(255,255,255,.08)}
 </style>
 </head><body>
 <div id="app">
-  <section id="catsv" class="view tab" hidden><svg class="sym" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".7"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="88" stroke-dasharray="1.5 3"/><path d="M100 18 179.7 156 20.3 156Z"/><path d="M100 182 20.3 44 179.7 44Z"/><circle cx="100" cy="100" r="36"/><circle cx="100" cy="100" r="4"/><path d="M100 6V30M100 170V194M6 100H30M170 100H194"/></svg><div class="wrap" id="catWrap"></div></section>
+  <section id="catsv" class="view tab" hidden><button class="gbtn" id="cMenu" aria-label="Menu" style="position:absolute;left:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3">☰</button><svg class="sym" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".7"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="88" stroke-dasharray="1.5 3"/><path d="M100 18 179.7 156 20.3 156Z"/><path d="M100 182 20.3 44 179.7 44Z"/><circle cx="100" cy="100" r="36"/><circle cx="100" cy="100" r="4"/><path d="M100 6V30M100 170V194M6 100H30M170 100H194"/></svg><div class="wrap" id="catWrap"></div></section>
 
   <section id="home" class="view tab"><div class="wrap">
     <div class="topbar"><button class="gbtn" id="hBack" aria-label="Koleksiyonlar">☰</button><span class="rank" id="hRank"></span><button class="gbtn" id="hGl">📖 <b id="hGn">0</b></button><span class="coin"><i></i><span id="hCoin">0</span></span></div>
+    <button class="gbtn bk" id="hColl">‹ Koleksiyonlar</button>
     <h1>Solve et Coagula</h1>
     <p class="tag">Simyanın gizli dilini parça parça çöz</p>
     <button class="big" id="bPlay">Seviye 1</button>
@@ -322,11 +328,6 @@ h3{font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(-
     <div class="set" style="margin-top:14px">
       <div class="sr" id="sLang"><span>Dil / Language</span><span class="lang"><button class="lg" id="lgTr"></button><button class="lg" id="lgEn"></button></span></div>
       <button class="sr danger" id="sReset"><span>İlerlemeyi sıfırla</span><span>›</span></button>
-    </div>
-    <div class="set" style="margin-top:14px">
-      <button class="sr" id="sAbout"><span>Hakkında</span><span style="color:var(--mut)">›</span></button>
-      <button class="sr" id="sTerms"><span>Kullanım Koşulları</span><span style="color:var(--mut)">›</span></button>
-      <button class="sr" id="sPriv"><span>Gizlilik Politikası</span><span style="color:var(--mut)">›</span></button>
     </div>
     <details class="det"><summary>Kaynaklar ve notlar</summary>
       
@@ -402,7 +403,7 @@ var MUSIC_URL=""; /* istersen buraya kendi mp3 dosyanın yolunu yaz (ör. "muzik
 function price(){return 40*(((G&&G.d)||0)+1)}
 var $=function(id){return document.getElementById(id)};
 var LANG="tr";
-var EN={"‹ Geri":"‹ Back","Hakkında":"About","Kullanım Koşulları":"Terms of Use","Gizlilik Politikası":"Privacy Policy","Tamamlandı!":"Solved!","Simya Sözlüğü":"Alchemy Glossary","YENİ TERİM":"NEW TERM","Tüm noktaları bulursan sözlüğe yeni bir terim eklenir":"Find every symbol to add a new term to your glossary","Kapat":"Close","Simyanın gizli dilini parça parça çöz":"Decode alchemy's hidden language, piece by piece","Zorluk:":"Difficulty:","Koleksiyon":"Collection","Galeri":"Gallery","Görseller kamu malı eserlerdir. Her görselin kaynağı bilgi ekranında yazılıdır.":"Images are public-domain works. Each image's source is listed on its info screen.","İstatistik":"Statistics","Son oyunlar":"Recent games","Rozetler":"Badges","Ayarlar":"Settings","Sesler":"Sounds","Müzik":"Music","Titreşim":"Vibration","Tam ekran":"Fullscreen","Giriş hikâyesini izle":"Watch the intro story","İlerlemeyi sıfırla":"Reset progress","Kaynaklar ve notlar":"Sources and notes","Ana ekran":"Home","Profil":"Profile","Seviye":"Level","hamle":"moves","Kolay":"Easy","Orta":"Medium","Zor":"Hard","Usta":"Master","Çırak":"Apprentice","Kalfa":"Fellowcraft","Çözülen levha":"Plates solved","Toplam puan":"Total points","Toplam hamle":"Total moves","Ortalama hamle":"Average moves","Üç yıldız":"Three stars","Yardımsız levha":"Plates without help","Keşfedilen simge":"Symbols discovered","Oynama süresi":"Play time","Henüz çözülmüş levha yok.":"No plates solved yet.","İlk levha":"First plate","Beş levha":"Five plates","Yirmi beş levha":"Twenty-five plates","Yardımsız üç levha":"Three plates unaided","Kaşif: 10 simge":"Explorer: 10 symbols","Koleksiyoncu":"Collector","500 puan":"500 points","Kilitli levha":"Locked plate","Yapbozu çözünce açılır":"Opens when you solve the puzzle","simge":"symbols","levha açıldı":"plates unlocked","Başla":"Start","Devam":"Continue","Devam Et":"Continue","Geç":"Skip","Kapat":"Close","Kaynak: ":"Source: ","Noktalara dokun ve simgeleri keşfet":"Tap the dots and discover the symbols","Bu levha için henüz simge notu yok.":"No symbol notes for this plate yet.","puan harcandı":"points spent","Yeterli puan yok":"Not enough points","İlerleme sıfırlandı":"Progress reset","Emin misin? Tekrar bas":"Are you sure? Tap again","Bu görünümde tam ekran açılamadı":"Fullscreen unavailable in this view","Tarayıcın tam ekranı desteklemiyor":"Your browser doesn't support fullscreen","Tam ekran açılamadı":"Could not open fullscreen","En yüksek derece":"Highest rank","Adın":"Your name","sa":"h","dk":"min","sn":"s",
+var EN={"‹ Koleksiyonlar":"‹ Collections","‹ Geri":"‹ Back","Hakkında":"About","Kullanım Koşulları":"Terms of Use","Gizlilik Politikası":"Privacy Policy","Tamamlandı!":"Solved!","Simya Sözlüğü":"Alchemy Glossary","YENİ TERİM":"NEW TERM","Tüm noktaları bulursan sözlüğe yeni bir terim eklenir":"Find every symbol to add a new term to your glossary","Kapat":"Close","Simyanın gizli dilini parça parça çöz":"Decode alchemy's hidden language, piece by piece","Zorluk:":"Difficulty:","Koleksiyon":"Collection","Galeri":"Gallery","Görseller kamu malı eserlerdir. Her görselin kaynağı bilgi ekranında yazılıdır.":"Images are public-domain works. Each image's source is listed on its info screen.","İstatistik":"Statistics","Son oyunlar":"Recent games","Rozetler":"Badges","Ayarlar":"Settings","Sesler":"Sounds","Müzik":"Music","Titreşim":"Vibration","Tam ekran":"Fullscreen","Giriş hikâyesini izle":"Watch the intro story","İlerlemeyi sıfırla":"Reset progress","Kaynaklar ve notlar":"Sources and notes","Ana ekran":"Home","Profil":"Profile","Seviye":"Level","hamle":"moves","Kolay":"Easy","Orta":"Medium","Zor":"Hard","Usta":"Master","Çırak":"Apprentice","Kalfa":"Fellowcraft","Çözülen levha":"Plates solved","Toplam puan":"Total points","Toplam hamle":"Total moves","Ortalama hamle":"Average moves","Üç yıldız":"Three stars","Yardımsız levha":"Plates without help","Keşfedilen simge":"Symbols discovered","Oynama süresi":"Play time","Henüz çözülmüş levha yok.":"No plates solved yet.","İlk levha":"First plate","Beş levha":"Five plates","Yirmi beş levha":"Twenty-five plates","Yardımsız üç levha":"Three plates unaided","Kaşif: 10 simge":"Explorer: 10 symbols","Koleksiyoncu":"Collector","500 puan":"500 points","Kilitli levha":"Locked plate","Yapbozu çözünce açılır":"Opens when you solve the puzzle","simge":"symbols","levha açıldı":"plates unlocked","Başla":"Start","Devam":"Continue","Devam Et":"Continue","Geç":"Skip","Kapat":"Close","Kaynak: ":"Source: ","Noktalara dokun ve simgeleri keşfet":"Tap the dots and discover the symbols","Bu levha için henüz simge notu yok.":"No symbol notes for this plate yet.","puan harcandı":"points spent","Yeterli puan yok":"Not enough points","İlerleme sıfırlandı":"Progress reset","Emin misin? Tekrar bas":"Are you sure? Tap again","Bu görünümde tam ekran açılamadı":"Fullscreen unavailable in this view","Tarayıcın tam ekranı desteklemiyor":"Your browser doesn't support fullscreen","Tam ekran açılamadı":"Could not open fullscreen","En yüksek derece":"Highest rank","Adın":"Your name","sa":"h","dk":"min","sn":"s",
 "nt1":"Quotes are short excerpts from public-domain sources; translations are free renderings. Symbol notes are brief interpretations, not established fact.","nt2":"Images are public-domain works taken from Wikimedia Commons and museum or library collections; the source is listed for each image. Translations of the Latin mottoes are free renderings.","nt3":"The music is generated in-game: an original, slow, chorale-like piece."};
 var TRN={"nt1":"Özdeyişler kamu malı kaynaklardan kısa alıntılardır, Türkçe karşılıkları serbest çeviridir. Simge açıklamaları kısa yorumlardır, kesin bilgi sayılmamalıdır.","nt2":"Görseller kamu malı eserlerdir; Wikimedia Commons ile müze ve kütüphane koleksiyonlarından alınmıştır, kaynak her görselin altında yazılıdır. Latince mottoların Türkçesi serbest çeviridir.","nt3":"Müzik oyun içinde üretilir. Yavaş, koral havasında özgün bir parçadır."};
 function X(s){return LANG==="en"&&EN[s]!=null?EN[s]:s}
@@ -595,11 +596,11 @@ var VIEWS=["catsv","home","gallery","stats","profile","settings","play"];
 function go(name){
   CUR=name;
   VIEWS.forEach(function(v){$(v).hidden=(v!==name)});
-  $("nav").hidden=(name==="play"||name==="catsv");if(name==="catsv")renderCats();
-  Array.prototype.forEach.call($("nav").querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.go===name)});
+  $("nav").hidden=(name==="play");if(name==="catsv")renderCats();
+  Array.prototype.forEach.call($("nav").querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.go===(name==="catsv"?"home":name))});
   if(name==="home")renderHome();if(name==="gallery")renderGallery();if(name==="stats")renderStats();if(name==="profile")renderProfile();if(name==="settings")renderSettings();
 }
-Array.prototype.forEach.call($("nav").querySelectorAll("button"),function(b){b.addEventListener("click",function(){go(b.dataset.go)})});
+Array.prototype.forEach.call($("nav").querySelectorAll("button"),function(b){b.addEventListener("click",function(){var g=b.dataset.go;go(g==="home"?"catsv":g)})});
 
 /* ---------- ana ekran ---------- */
 function renderHome(){
@@ -665,7 +666,7 @@ function renderCats(){
   });
   var ex=el("button","cc exit");ex.appendChild(el("b","",T("Çıkış","Exit")));ex.addEventListener("click",showExit);w.appendChild(ex);
 }
-$("hBack").addEventListener("click",function(){S.lv[CAT]=S.level;save();go("catsv")});
+$("hBack").addEventListener("click",showMenu);$("hColl").addEventListener("click",function(){S.lv[CAT]=S.level;save();go("catsv")});
 function T(a,b){return LANG==="en"?b:a}
 function renderGallery(){
   var box=$("gal");box.textContent="";var n=0,tot=0;
@@ -1102,7 +1103,7 @@ function mkHud(){
   var d=el("div","topbar hud"),m=el("button","gbtn","☰");m.setAttribute("aria-label","Koleksiyonlar");
   var rk=el("span","rank hr"),g=el("button","gbtn","📖 "),gb=el("b","hg","0");g.appendChild(gb);
   var c=el("span","coin"),ci=el("i");c.appendChild(ci);c.appendChild(el("span","hc2","0"));
-  m.addEventListener("click",function(){if(CUR==="play"){$("bBack").click();return}$("info").hidden=true;$("zoom").hidden=true;S.lv[CAT]=S.level;save();go("catsv")});
+  m.addEventListener("click",function(){if(CUR==="play"){$("bBack").click();return}showMenu()});
   g.addEventListener("click",function(){hudUpd();showGloss()});
   d.appendChild(m);d.appendChild(rk);d.appendChild(g);d.appendChild(c);setTimeout(hudUpd,0);return d;
 }
@@ -1357,7 +1358,11 @@ function showPriv(){
    ["h",T("Çocuklar","Children")],["p",T("Oyun çocuklardan bilerek veri toplamaz. Tarihî resimlerde çıplaklık ya da savaş sahneleri bulunabilir.","The game knowingly collects no data from children. Historical pictures may contain nudity or battle scenes.")],
    ["h",T("Değişiklikler","Changes")],["p",T("Oyuna reklam, hesap veya çevrimiçi özellik eklenirse bu politika önceden güncellenir.","If ads, accounts or online features are added, this policy will be updated first.")]]);
 }
-$("sAbout").addEventListener("click",showAbout);$("sTerms").addEventListener("click",showTerms);$("sPriv").addEventListener("click",showPriv);
+function showMenu(){var old=$("menu");if(old){old.remove();return}
+  var m=el("div","menu");m.id="menu";var bk=el("div","menubk");bk.addEventListener("click",function(){m.remove()});var box=el("div","menubox");
+  [["Hakkında","About",showAbout],["Kullanım Koşulları","Terms of Use",showTerms],["Gizlilik Politikası","Privacy Policy",showPriv]].forEach(function(it){var bn=el("button","sr",T(it[0],it[1]));bn.addEventListener("click",function(){m.remove();it[2]()});box.appendChild(bn)});
+  m.appendChild(bk);m.appendChild(box);$("app").appendChild(m)}
+$("cMenu").addEventListener("click",showMenu);
 
 function showExit(){
   var ov=$("info");ov.textContent="";ov.hidden=false;ov.scrollTop=0;
@@ -1430,11 +1435,11 @@ function showReveal(img,res){
   var maxW=Math.min(window.innerWidth-32,760),maxH=window.innerHeight*0.6,sc=Math.min(maxW/FW(img),maxH/FH(img));
   var ph=el("div","ph");ph.style.width=Math.round(FW(img)*sc)+"px";ph.style.height=Math.round(FH(img)*sc)+"px";ph.style.backgroundImage='url("'+FS(img)+'")';ov.appendChild(ph);
   var bt=el("div","btns");
-  if(img.story){ov.style.setProperty("--lk",LKC[CAT]||"#e0b84c");ov.appendChild(el("div","chcap",T("Sandığı aç: eser ve simgeler","Open the chest: the work and its symbols")));
+  if(img.story){ov.style.setProperty("--lk",LKC[CAT]||"#e0b84c");ov.appendChild(el("div","chcap",T("Sandığı aç, eserin anlamını ve sembolleri çöz","Open the chest and unravel the work's meaning and symbols")));
     var ch=el("button","chest");ch.innerHTML=chestSVG();ch.setAttribute("aria-label",T("Sandığı aç","Open the chest"));
     ch.addEventListener("click",function(){if(ch.classList.contains("open"))return;ch.classList.add("open");tone(330,.3,"triangle",.08);setTimeout(function(){tone(660,.4,"sine",.1)},500);setTimeout(function(){showStory(img,res)},1500)});ov.appendChild(ch)}
   else{var a=el("button","pill main",T("Bu eserin yorumunu öğren","Learn about this work"));a.addEventListener("click",function(){showAna(img,res)});bt.appendChild(a)}
-  var g=el("button","pill",T("Simgelere geç","Go to the symbols"));g.addEventListener("click",function(){showInfo(img,res)});bt.appendChild(g);
+  if(!img.story){var g=el("button","pill",T("Simgelere geç","Go to the symbols"));g.addEventListener("click",function(){showInfo(img,res)});bt.appendChild(g)}
   ov.appendChild(bt);
 }
 function showAna(img,res){
