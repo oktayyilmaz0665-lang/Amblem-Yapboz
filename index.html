@@ -1513,7 +1513,7 @@ function showInfo(img,res){
     go2.addEventListener("click",function(){S.level=firstOpen();S.lv[CAT]=S.level;save();ov.hidden=true;G={};go("home");if(catComplete(CAT)&&res.cert)showCert(CAT)});
     bt.appendChild(go2);
   }else{
-    var cl=el("button","pill main",X("Kapat"));cl.addEventListener("click",function(){ov.hidden=true});bt.appendChild(cl);
+    var cl=el("button","pill main",X("Kapat"));cl.addEventListener("click",function(){ov.hidden=true});bt.appendChild(cl);if(!catComplete(CAT)){var nx=el("button","pill main",T("Sıradaki levha","Next plate"));nx.addEventListener("click",function(){ov.hidden=true;S.level=firstOpen();S.lv[CAT]=S.level;save();G={};go("home");startPlay()});bt.appendChild(nx)}
   }
   ov.appendChild(bt);
 }
